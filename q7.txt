@@ -1,0 +1,48 @@
+/*
+class Node{
+  int data;
+  Node next;
+  
+  public Node(int data,Node next){
+    this.data = data;
+    this.next = next;
+  }
+  public Node(int data){
+    this.data = data;
+    this.next = null;
+  }
+  public Node(){
+    this.data = 0;
+    this.next = null;
+  }
+}
+*/
+
+class Solution {
+  public static Node deleteNode(Node head, int pos) {
+    // If list is empty
+    if (head == null) return null;
+
+    // If deleting the head node
+    if (pos == 0) {
+      return head.next;
+    }
+
+    Node current = head;
+    int count = 0;
+
+    // Traverse to the node just before the one we want to delete
+    while (current != null && count < pos - 1) {
+      current = current.next;
+      count++;
+    }
+
+    // If position is valid, delete the node
+    if (current != null && current.next != null) {
+      current.next = current.next.next;
+    }
+
+    return head; // Return updated list
+  }
+}
+

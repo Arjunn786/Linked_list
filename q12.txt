@@ -1,0 +1,38 @@
+/*
+class Node{
+  int data;
+  Node next;
+  
+  public Node(int data,Node next){
+    this.data = data;
+    this.next = next;
+  }
+  public Node(int data){
+    this.data = data;
+    this.next = null;
+  }
+  public Node(){
+    this.data = 0;
+    this.next = null;
+  }
+}
+*/
+
+class Solution {
+  public static Node reverseLinkedList(Node head) {
+    Node prev = null;     // will eventually become the new head
+    Node curr = head;     // start from the current head
+    
+    // Traverse the list and reverse links one by one
+    while (curr != null) {
+      Node nextNode = curr.next; // temporarily store next node
+      curr.next = prev;          // reverse the pointer
+      prev = curr;               // move prev forward
+      curr = nextNode;           // move curr forward
+    }
+    
+    // After the loop, prev will be the new head
+    return prev;
+  }
+}
+

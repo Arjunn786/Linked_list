@@ -1,0 +1,47 @@
+/*
+class Node{
+  int data;
+  Node next;
+  
+  public Node(int data,Node next){
+    this.data = data;
+    this.next = next;
+  }
+  public Node(int data){
+    this.data = data;
+    this.next = null;
+  }
+  public Node(){
+    this.data = 0;
+    this.next = null;
+  }
+}
+*/
+class Solution {
+  public static Node insertNodeAtPosition(Node head, int val, int pos) {
+    Node newNode = new Node(val);
+
+    // Case 1: Insert at head (position 0)
+    if (pos == 0) {
+      newNode.next = head;
+      return newNode;
+    }
+
+    Node current = head;
+    int count = 0;
+
+    // Traverse to the node just before the insertion position
+    while (current != null && count < pos - 1) {
+      current = current.next;
+      count++;
+    }
+
+    // Case 2: Insert in the middle or at the end
+    if (current != null) {
+      newNode.next = current.next;
+      current.next = newNode;
+    }
+
+    return head; // Return head of the updated list
+  }
+}

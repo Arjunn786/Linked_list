@@ -1,0 +1,44 @@
+/*
+class Node{
+  int data;
+  Node next;
+  
+  public Node(int data,Node next){
+    this.data = data;
+    this.next = next;
+  }
+  public Node(int data){
+    this.data = data;
+    this.next = null;
+  }
+  public Node(){
+    this.data = 0;
+    this.next = null;
+  }
+}
+*/
+
+class Solution {
+  public static Node deleteNode(Node head) {
+    // If the list is empty or has only one node, return null
+    if (head == null || head.next == null) {
+      return null;
+    }
+
+    Node slow = head;
+    Node fast = head;
+    Node prev = null;
+
+    // Move fast by 2 and slow by 1 to find the middle node
+    while (fast != null && fast.next != null) {
+      fast = fast.next.next;
+      prev = slow;
+      slow = slow.next;
+    }
+
+    // Delete the middle node
+    prev.next = slow.next;
+
+    return head;
+  }
+}

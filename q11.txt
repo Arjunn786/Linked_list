@@ -1,0 +1,32 @@
+/*
+class Node{
+  int data;
+  Node next;
+  
+  public Node(int data,Node next){
+    this.data = data;
+    this.next = next;
+  }
+  public Node(int data){
+    this.data = data;
+    this.next = null;
+  }
+  public Node(){
+    this.data = 0;
+    this.next = null;
+  }
+}
+*/
+class Solution {
+  public static Node addAtHead(Node head, int data) {
+    // Create a new node with the given data
+    Node newNode = new Node(data);
+    
+    // Point the new node's next to the current head
+    newNode.next = head;
+    
+    // Return the new node as the new head
+    return newNode;
+  }
+}
+

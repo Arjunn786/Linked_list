@@ -1,0 +1,1 @@
+A data structure where elements are connected using pointers or references.
