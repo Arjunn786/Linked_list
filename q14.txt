@@ -1,0 +1,55 @@
+/*
+class Node{
+	int data;
+	Node next;
+
+	Node(int data){
+		this.data = data;
+		this.next = null;
+	}
+}
+*/
+class Solution {
+  public Node addOneToLinkedList(Node head) {
+    // Step 1: Reverse the linked list
+    head = reverse(head);
+
+    Node curr = head;
+    int carry = 1;  // We need to add 1
+    Node prev = null;
+
+    // Step 2: Traverse and add carry
+    while (curr != null) {
+      int sum = curr.data + carry;
+      curr.data = sum % 10;
+      carry = sum / 10;
+      prev = curr;
+      curr = curr.next;
+    }
+
+    // Step 3: If carry still remains, add a new node
+    if (carry > 0) {
+      prev.next = new Node(carry);
+    }
+
+    // Step 4: Reverse back to restore original order
+    head = reverse(head);
+
+    return head;
+  }
+
+  // Helper function to reverse the linked list
+  private Node reverse(Node head) {
+    Node prev = null;
+    Node curr = head;
+
+    while (curr != null) {
+      Node nextNode = curr.next;
+      curr.next = prev;
+      prev = curr;
+      curr = nextNode;
+    }
+
+    return prev;
+  }
+}
